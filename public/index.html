@@ -1,10 +1,11 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>WhiteDragon Software — minimal software for the open web</title>
-<meta name="description" content="WhiteDragon Software is an open-source organization that develops minimal software on Cloudflare Workers and Node.js: an edge AI worker, a forwarding proxy, a multi-tab desktop browser, an email worker, a local authenticator, and two source-available licenses.">
+<meta name="description" content="WhiteDragon Software is an open-source organization that develops minimal software on Cloudflare Workers and Node.js: an edge AI worker, a forwarding proxy, a multi-tab desktop browser, an email worker, and a WARP tunnel client.">
 <meta name="color-scheme" content="dark light">
 <meta name="theme-color" content="#07090D" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
@@ -155,7 +156,7 @@
   .s-sub{margin-top:10px;color:var(--ink2);max-width:60ch}
   .count{font:13px/1 var(--mono);color:var(--ink2)}
 
-  /* projects: five separate cards (two columns on desktop, a swipeable row on phones) */
+  /* projects: separate cards (two columns on desktop, a swipeable row on phones) */
   .projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
   .project{position:relative;display:flex;flex-direction:column;padding:26px 28px 22px;border:1px solid var(--line2);border-radius:16px;background:var(--panel);overflow:hidden;transition:border-color .15s ease}
   .project::before{content:"";position:absolute;left:28px;right:28px;top:0;height:1px;background:linear-gradient(90deg,transparent,var(--accent),transparent);opacity:.55}
@@ -189,23 +190,6 @@
   .cell h3{font:600 16px/1.3 var(--sans);letter-spacing:-.01em}
   .cell p{margin-top:12px;color:var(--ink2);font-size:15px;line-height:1.65}
 
-  /* licenses: one panel, two columns */
-  .panel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid var(--line2);border-radius:12px;background:var(--panel);overflow:hidden}
-  .lic{padding:30px}
-  .lic+.lic{border-left:1px solid var(--line)}
-  .lic h3{font:600 19px/1.25 var(--sans);letter-spacing:-.015em}
-  .lic p.d{margin-top:12px;color:var(--ink2);font-size:15px;line-height:1.65;max-width:52ch}
-  .chip{appearance:none;-webkit-appearance:none;display:inline-flex;align-items:center;gap:14px;min-height:40px;margin-top:20px;padding:0 6px 0 14px;background:var(--bg);border:1px solid var(--line2);border-radius:8px;font:500 13px/1 var(--mono);color:var(--ink);cursor:pointer}
-  .chip:hover{border-color:var(--accent)}
-  .chip span{font:500 12px/1 var(--mono);color:var(--ink2);border-left:1px solid var(--line2);padding:8px 10px}
-  .copied{min-height:18px;margin-top:8px;font:12px/1.4 var(--mono);color:var(--ink2)}
-  .terms{border-top:1px solid var(--line);margin-top:10px}
-  .terms li{display:flex;gap:12px;align-items:baseline;padding:11px 0;border-bottom:1px solid var(--line);font-size:14.5px}
-  .terms li::before{content:"+";font:600 13px/1 var(--mono);color:var(--accent)}
-  .readmore-row{display:flex;flex-wrap:wrap;gap:4px 24px;margin-top:10px}
-  .readmore{display:inline-flex;align-items:center;gap:8px;min-height:40px;font-size:14.5px;color:var(--ink);text-decoration:none;border-bottom:1px solid transparent}
-  .readmore:hover{color:var(--accent)}
-
   /* contact: compact link strip */
   .links{display:flex;flex-wrap:wrap;border:1px solid var(--line2);border-radius:12px;background:var(--panel);overflow:hidden}
   .links a{flex:1 1 300px;display:flex;flex-direction:column;gap:6px;padding:16px 18px;text-decoration:none;border-left:1px solid var(--line);border-top:1px solid var(--line);margin:-1px 0 0 -1px;transition:background .15s ease}
@@ -227,8 +211,8 @@
     .hero{grid-template-columns:1fr}
   }
   @media (max-width:860px){
-    .grid3,.panel{grid-template-columns:1fr}
-    .cell+.cell,.lic+.lic{border-left:0;border-top:1px solid var(--line)}
+    .grid3{grid-template-columns:1fr}
+    .cell+.cell{border-left:0;border-top:1px solid var(--line)}
   }
   @media (max-width:720px){
     :root{--hh:56px}
@@ -241,8 +225,7 @@
     .nav a:last-child{border-bottom:0}
     .nav .nav-gh{display:flex;justify-content:space-between}
     .actions .btn{flex:1 1 200px;justify-content:center}
-    .readmore,.foot-links a{min-height:44px}
-    .chip{min-height:44px}
+    .foot-links a{min-height:44px}
     .links a{padding:16px 18px}
   }
   @media (max-width:720px){
@@ -271,14 +254,11 @@
     .s-head{margin-bottom:20px}
     h2{font-size:22px}
     .s-sub{font-size:14.5px;margin-top:6px}
-    .cell,.lic{padding:18px 16px}
-    .cell p,.lic p.d{font-size:14px;line-height:1.6;margin-top:8px}
-    .lic h3{font-size:17px}
-    .chip{margin-top:14px}
-    .terms li{font-size:14px;padding:9px 0}
+    .cell{padding:18px 16px}
+    .cell p{font-size:14px;line-height:1.6;margin-top:8px}
     .links a{padding:12px 16px}
     .foot{padding:28px 0 32px}
-    .cell,.lic{padding:22px 20px}
+    .cell{padding:22px 20px}
     .sh-row{grid-template-columns:minmax(0,1fr) auto}
     .sh-row span{display:none}
     .shell-body{font-size:13px}
@@ -306,7 +286,6 @@
       <a href="https://docs.whitedragon.software">Docs</a>
       <a href="#projects">Projects</a>
       <a href="#approach">Approach</a>
-      <a href="#license">Licenses</a>
       <a href="#contact">Contact</a>
       <a class="nav-gh" href="https://github.com/whitedragon-software">GitHub <span aria-hidden="true">&#8599;</span></a>
     </nav>
@@ -336,7 +315,7 @@
       </div>
       <dl class="facts">
         <div><dt>runtime </dt><dd>Workers, Node.js</dd></div>
-        <div><dt>languages </dt><dd>JavaScript, TypeScript, HTML</dd></div>
+        <div><dt>languages </dt><dd>JavaScript, TypeScript, Go</dd></div>
         <div><dt>source </dt><dd>public on GitHub</dd></div>
       </dl>
     </div>
@@ -347,9 +326,9 @@
         <p class="sh-cmd"><span class="p">$</span><span id="shCmd">ls projects/</span></p>
         <a class="sh-row" href="https://github.com/whitedragon-software/relay"><b>relay</b><span>worker</span><em>active</em></a>
         <a class="sh-row" href="https://github.com/whitedragon-software/daybreak"><b>daybreak</b><span>electron</span><em>active</em></a>
-        <a class="sh-row" href="https://github.com/whitedragon-software/webcore"><b>webcore</b><span>worker</span><em>active</em></a>
+        <a class="sh-row" href="https://github.com/whitedragon-software/twilight"><b>twilight</b><span>binary</span><em>active</em></a>
         <a class="sh-row" href="https://github.com/whitedragon-software/outbox"><b>outbox</b><span>worker</span><em>active</em></a>
-        <a class="sh-row" href="https://github.com/whitedragon-software/whitedragon-authenticator"><b>whitedragon-authenticator</b><span>html</span><em>active</em></a>
+        <a class="sh-row" href="https://github.com/whitedragon-software/webcore"><b>webcore</b><span>worker</span><em>active</em></a>
         <p class="sh-cmd sh-end"><span class="p">$</span><span class="cursor" aria-hidden="true"></span></p>
       </div>
     </div>
@@ -381,11 +360,11 @@
           <p class="p-repo">whitedragon-software/daybreak <span class="arw" aria-hidden="true">&#8599;</span></p>
         </li>
         <li class="project rv">
-          <div class="p-top"><span class="p-kind">worker</span><span class="status"><span class="mark" aria-hidden="true"></span>Active</span></div>
-          <h3 class="p-title"><a href="https://github.com/whitedragon-software/webcore">webcore</a></h3>
-          <p class="p-desc">A chat assistant that runs entirely on Cloudflare Workers AI. The model answers inside the same request that serves the page, so there is no separate backend to run, scale or keep online.</p>
-          <ul class="tags"><li>Workers AI</li><li>JavaScript</li><li>Edge inference</li></ul>
-          <p class="p-repo">whitedragon-software/webcore <span class="arw" aria-hidden="true">&#8599;</span></p>
+          <div class="p-top"><span class="p-kind">binary</span><span class="status"><span class="mark" aria-hidden="true"></span>Active</span></div>
+          <h3 class="p-title"><a href="https://github.com/whitedragon-software/twilight">twilight</a></h3>
+          <p class="p-desc">A portable, single-binary Cloudflare WARP tunnel client written in Go. It runs a userspace WireGuard tunnel with local HTTP and SOCKS5 proxies, and needs no virtual network adapter or admin rights.</p>
+          <ul class="tags"><li>Go</li><li>WARP</li><li>Single binary</li></ul>
+          <p class="p-repo">whitedragon-software/twilight <span class="arw" aria-hidden="true">&#8599;</span></p>
         </li>
         <li class="project rv">
           <div class="p-top"><span class="p-kind">worker</span><span class="status"><span class="mark" aria-hidden="true"></span>Active</span></div>
@@ -395,11 +374,11 @@
           <p class="p-repo">whitedragon-software/outbox <span class="arw" aria-hidden="true">&#8599;</span></p>
         </li>
         <li class="project rv">
-          <div class="p-top"><span class="p-kind">browser</span><span class="status"><span class="mark" aria-hidden="true"></span>Active</span></div>
-          <h3 class="p-title"><a href="https://github.com/whitedragon-software/whitedragon-authenticator">whitedragon-authenticator</a></h3>
-          <p class="p-desc">A local-only TOTP authenticator in a single HTML file. Codes are generated in the browser and accounts stay on your device, with no server and no account.</p>
-          <ul class="tags"><li>TOTP</li><li>Single file</li><li>Local-only</li></ul>
-          <p class="p-repo">whitedragon-software/whitedragon-authenticator <span class="arw" aria-hidden="true">&#8599;</span></p>
+          <div class="p-top"><span class="p-kind">worker</span><span class="status"><span class="mark" aria-hidden="true"></span>Active</span></div>
+          <h3 class="p-title"><a href="https://github.com/whitedragon-software/webcore">webcore</a></h3>
+          <p class="p-desc">A chat assistant that runs entirely on Cloudflare Workers AI. The model answers inside the same request that serves the page, so there is no separate backend to run, scale or keep online.</p>
+          <ul class="tags"><li>Workers AI</li><li>JavaScript</li><li>Edge inference</li></ul>
+          <p class="p-repo">whitedragon-software/webcore <span class="arw" aria-hidden="true">&#8599;</span></p>
         </li>
       </ol>
       <div class="p-dots" id="projDots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
@@ -416,50 +395,11 @@
         </div>
         <div class="cell">
           <h3>edge-first</h3>
-          <p>All projects target Cloudflare Workers and Node.js. Deployment occurs on push, no servers require administration, and latency remains low across regions.</p>
+          <p>Projects target Cloudflare Workers and Node.js, with Go where a single binary fits better. Deployment occurs on push, no servers require administration, and latency remains low across regions.</p>
         </div>
         <div class="cell">
           <h3>open, project by project</h3>
-          <p>Source code is available to read, run and study. Licensing is determined per repository and stated there; no project is covered by association.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="license">
-    <div class="wrap">
-      <div class="s-head rv"><h2>Licenses</h2><p class="count">2 available</p></div>
-
-      <div class="panel rv">
-        <div class="lic">
-          <h3>WD-NCL v1.0</h3>
-          <p class="d">The White Dragon Non-Commercial License: a custom non-commercial open-source license with an absolute liability waiver, written from scratch rather than borrowed. It applies only where a repository says so, and it does not govern this website or the other projects by default.</p>
-          <button class="chip" type="button" data-copy="WD-NCL v1.0">WD-NCL v1.0 <span data-label>Copy</span></button>
-          <p class="copied" role="status" data-copied></p>
-          <ul class="terms">
-            <li><span>Non-commercial use</span></li>
-            <li><span>Source available to read and modify</span></li>
-            <li><span>Absolute liability waiver</span></li>
-          </ul>
-          <div class="readmore-row">
-            <a class="readmore" href="https://github.com/whitedragon-software/WD-NCL">Read the full text <span class="arw" aria-hidden="true">&#8599;</span></a>
-            <a class="readmore" href="/WD-NCL">See documentation</a>
-          </div>
-        </div>
-        <div class="lic">
-          <h3>WD-SAL v1.0</h3>
-          <p class="d">The White Dragon Source-Available License: a second license written from scratch, for projects that need a patent grant and a no-sublicensing restriction on top of the same non-commercial terms as WD-NCL. Like WD-NCL, it applies only where a repository states it.</p>
-          <button class="chip" type="button" data-copy="WD-SAL v1.0">WD-SAL v1.0 <span data-label>Copy</span></button>
-          <p class="copied" role="status" data-copied></p>
-          <ul class="terms">
-            <li><span>Non-commercial use, with an explicit patent grant</span></li>
-            <li><span>No sublicensing under different terms</span></li>
-            <li><span>Provided "as is" and "with all faults"</span></li>
-          </ul>
-          <div class="readmore-row">
-            <a class="readmore" href="https://github.com/whitedragon-software/WD-SAL">Read the full text <span class="arw" aria-hidden="true">&#8599;</span></a>
-            <a class="readmore" href="/WD-SAL">See documentation</a>
-          </div>
+          <p>Source code is available to read, run and study. Each project lives in its own repository, with its own README and history.</p>
         </div>
       </div>
     </div>
@@ -492,7 +432,6 @@
         <a href="https://github.com/whitedragon-software">GitHub <span aria-hidden="true">&#8599;</span></a>
         <a href="https://t.me/whitedragon_software">Channel <span aria-hidden="true">&#8599;</span></a>
         <a href="https://t.me/whitedragon_community">Group <span aria-hidden="true">&#8599;</span></a>
-        <a href="#license">Licenses</a>
         <a href="https://dev.to/whitedragon">DEV <span aria-hidden="true">&#8599;</span></a>
       </nav>
     </div>
@@ -569,21 +508,6 @@
         if (target.focus) { target.focus({ preventScroll: true }); }
       }, reduce ? 0 : 160);
     }
-  }
-
-  /* Copy chips */
-  var chips = document.querySelectorAll("[data-copy]");
-  for (var c = 0; c < chips.length; c++) {
-    (function(chip){
-      var out = chip.parentElement ? chip.parentElement.querySelector("[data-copied]") : null;
-      chip.addEventListener("click", function(){
-        var text = chip.getAttribute("data-copy") || "";
-        var done = function(){ if (out) { out.textContent = "Copied to clipboard"; setTimeout(function(){ out.textContent = ""; }, 2000); } };
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).then(done, function(){ if (out) out.textContent = text; });
-        } else if (out) { out.textContent = text; }
-      });
-    })(chips[c]);
   }
 
   /* Hero shell: type the command, then list the repositories row by row.
