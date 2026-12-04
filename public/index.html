@@ -123,31 +123,9 @@
   .facts dd{display:inline;color:var(--ink)}
   .facts div::before{content:"";display:inline-block;width:6px;height:6px;margin-right:9px;border-radius:50%;background:var(--accent);vertical-align:1px}
 
-  /* The one orchestrated moment: a shell listing the repositories. Each row is
-     a real link; the typing is progressive enhancement over complete markup. */
-  .shell{border:1px solid var(--line2);border-radius:12px;background:var(--panel);overflow:hidden;box-shadow:0 30px 60px -30px rgba(0,0,0,.45)}
-  html[data-theme="light"] .shell{box-shadow:0 24px 48px -28px rgba(15,23,34,.25)}
-  .shell-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 16px;border-bottom:1px solid var(--line);font:12px/1 var(--mono);color:var(--ink2)}
-  .shell-bar .live{display:inline-flex;align-items:center;gap:7px}
-  .shell-bar .live i{width:6px;height:6px;border-radius:50%;background:var(--ok);animation:blink 2.4s ease-in-out infinite}
-  @keyframes blink{0%,100%{opacity:.35}50%{opacity:1}}
-  .shell-body{padding:18px 16px 20px;font:13.5px/1.9 var(--mono);min-height:262px}
-  .sh-cmd{color:var(--ink)}
-  .sh-cmd .p{color:var(--accent);margin-right:10px;user-select:none}
-  .sh-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px 22px;align-items:baseline;padding:0 6px;margin:0 -6px;border-radius:4px;text-decoration:none;color:var(--ink)}
-  .sh-row:first-of-type{margin-top:8px}
-  .sh-row:hover{background:var(--soft)}
-  .sh-row b{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .sh-row:hover b{color:var(--accent)}
-  .sh-row span{color:var(--ink2)}
-  .sh-row em{font-style:normal;color:var(--ok);display:inline-flex;align-items:center;gap:7px}
-  .sh-row em::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
-  .sh-end{margin-top:8px}
-  .cursor{display:inline-block;width:8px;height:15px;margin-left:2px;vertical-align:-2px;background:var(--accent);animation:cur 1.1s steps(1) infinite}
-  @keyframes cur{50%{opacity:0}}
-  .js-shell .sh-row,.js-shell .sh-end{visibility:hidden}
-  .js-shell .sh-row.on,.js-shell .sh-end.on{visibility:visible}
-  .shell.paused .cursor,.shell.paused .live i{animation-play-state:paused}
+  /* The dragon: typed out of source code on a canvas (see the script at the bottom). */
+  .stage{position:relative;justify-self:center;display:block;width:100%;max-width:520px;line-height:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .stage canvas{display:block;margin:0 auto}
 
   /* ---------- sections ---------- */
   .section{padding:clamp(56px,8vw,96px) 0;border-top:1px solid var(--line)}
@@ -249,7 +227,6 @@
     .actions{margin-top:22px}
     .actions .btn{min-height:44px;font-size:14.5px}
     .facts{margin-top:24px;gap:6px 20px;font-size:12px}
-    .shell-body{padding:14px 14px 16px;min-height:0;line-height:1.75}
     .section{padding:40px 0}
     .s-head{margin-bottom:20px}
     h2{font-size:22px}
@@ -259,12 +236,10 @@
     .links a{padding:12px 16px}
     .foot{padding:28px 0 32px}
     .cell{padding:22px 20px}
-    .sh-row{grid-template-columns:minmax(0,1fr) auto}
-    .sh-row span{display:none}
-    .shell-body{font-size:13px}
+    .stage{max-width:340px}
   }
   @media (prefers-reduced-motion:reduce){
-    .bg-net .nn,.bg-net .nn.live,.cursor,.shell-bar .live i{animation:none}
+    .bg-net .nn,.bg-net .nn.live{animation:none}
     .bg-net .nn{opacity:.6}
   }
 </style>
@@ -320,18 +295,9 @@
       </dl>
     </div>
 
-    <div class="shell" id="shell">
-      <div class="shell-bar"><span>~/whitedragon-software</span><span class="live"><i aria-hidden="true"></i>5 repositories</span></div>
-      <div class="shell-body">
-        <p class="sh-cmd"><span class="p">$</span><span id="shCmd">ls projects/</span></p>
-        <a class="sh-row" href="https://github.com/whitedragon-software/relay"><b>relay</b><span>worker</span><em>active</em></a>
-        <a class="sh-row" href="https://github.com/whitedragon-software/daybreak"><b>daybreak</b><span>electron</span><em>active</em></a>
-        <a class="sh-row" href="https://github.com/whitedragon-software/twilight"><b>twilight</b><span>binary</span><em>active</em></a>
-        <a class="sh-row" href="https://github.com/whitedragon-software/outbox"><b>outbox</b><span>worker</span><em>active</em></a>
-        <a class="sh-row" href="https://github.com/whitedragon-software/webcore"><b>webcore</b><span>worker</span><em>active</em></a>
-        <p class="sh-cmd sh-end"><span class="p">$</span><span class="cursor" aria-hidden="true"></span></p>
-      </div>
-    </div>
+    <figure class="stage" id="stage" title="Click to replay" style="margin:0">
+      <canvas id="cv" role="img" aria-label="The WhiteDragon dragon, composed from code"></canvas>
+    </figure>
   </section>
 
   <section class="section" id="projects">
@@ -510,26 +476,136 @@
     }
   }
 
-  /* Hero shell: type the command, then list the repositories row by row.
-     Markup is complete without JS; this only hides and reveals it once. */
-  var shell = document.getElementById("shell");
-  var cmd = document.getElementById("shCmd");
-  if (shell && cmd && !reduce) {
-    var full = cmd.textContent;
-    var rows = shell.querySelectorAll(".sh-row, .sh-end");
-    shell.classList.add("js-shell");
-    cmd.textContent = "";
-    var n = 0;
-    setTimeout(function typeNext(){
-      n++;
-      cmd.textContent = full.slice(0, n);
-      if (n < full.length) { setTimeout(typeNext, 55); return; }
-      var r = 0;
-      setTimeout(function showRow(){
-        if (r < rows.length) { rows[r].classList.add("on"); r++; setTimeout(showRow, 150); }
-      }, 260);
-    }, 500);
+  (function(){
+  /* the dragon, typed out of source code */
+  var cv = document.getElementById("cv"), stage = document.getElementById("stage");
+  var img = new Image(), mark = document.querySelector(".brand-mark");
+  if (!cv || !stage || !mark) return;
+  img.src = mark.getAttribute("src");
+  var ctx = cv.getContext && cv.getContext("2d");
+  if (!ctx) return;
+
+  var colors = { ink: "#E7ECF2", accent: "#6B94FF" };
+  function readColors() {
+    var cs = getComputedStyle(document.documentElement);
+    colors.ink = cs.getPropertyValue("--ink").trim() || colors.ink;
+    colors.accent = cs.getPropertyValue("--accent").trim() || colors.accent;
   }
+  readColors();
+  var redraw = null;
+  new MutationObserver(function(){ readColors(); if (redraw) redraw(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+
+  var SRC = 'export default{async fetch(request,env){const url=new URL(request.url);const res=await env.ASSETS.fetch(request);' +
+    'if(res.status===404)return new Response("not found",{status:404});const headers=new Headers(res.headers);' +
+    'headers.set("cache-control","public,max-age=300");return new Response(res.body,{status:res.status,headers})}};' +
+    'const deploy=async(name,ref)=>{const out=await build(name,ref);await push(out);return{name,ref,ok:true}};' +
+    'function compose(a,b){return(...x)=>a(b(...x))}let i=0;for(const k of Object.keys(env)){if(!env[k])continue;i++}';
+  var GLYPHS = "{}()[]<>=+-*/;:.,_$#&|!?0123456789abcdefxyz";
+  var N = 74, cells = [], size = 0, cell = 0, dpr = 1;
+  var t0 = 0, pointer = { x: -999, y: -999 };
+
+  function buildMask() {
+    var S = 3, oc = document.createElement("canvas");
+    oc.width = oc.height = N * S;
+    var o = oc.getContext("2d", { willReadFrequently: true });
+    o.fillStyle = "#fff"; o.fillRect(0, 0, oc.width, oc.height);
+    o.drawImage(img, 0, 0, oc.width, oc.height);
+    var d = o.getImageData(0, 0, oc.width, oc.height).data, k = 0;
+    cells = [];
+    for (var r = 0; r < N; r++) {
+      for (var c = 0; c < N; c++) {
+        var sum = 0;
+        for (var y = 0; y < S; y++) for (var x = 0; x < S; x++) {
+          var i = ((r * S + y) * oc.width + (c * S + x)) * 4;
+          sum += 1 - (d[i] * 0.299 + d[i + 1] * 0.587 + d[i + 2] * 0.114) / 255;
+        }
+        var dk = sum / (S * S);
+        if (dk > 0.12) {
+          cells.push({ c: c, r: r, a: Math.min(1, 0.55 + dk * 1.4), ch: SRC.charAt(k++ % SRC.length), start: r * 38 + (c / N) * 30 + Math.random() * 60, glitch: 0 });
+        }
+      }
+    }
+  }
+
+  function layout() {
+    size = Math.floor(Math.min(stage.clientWidth || 340, 520));
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cv.width = size * dpr; cv.height = size * dpr;
+    cv.style.width = size + "px"; cv.style.height = size + "px";
+    cell = size / N;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.font = "500 " + (cell * 1.3).toFixed(2) + 'px "Geist Mono", ui-monospace, Menlo, monospace';
+  }
+
+  var raf = 0, composedAt = 0;
+  function frame(now, still) {
+    var el = now - t0, settled = true;
+    ctx.clearRect(0, 0, size, size);
+    var pr = cell * 7;
+    for (var i = 0; i < cells.length; i++) {
+      var q = cells[i];
+      if (el < q.start) { settled = false; continue; }
+      var age = el - q.start, ch = q.ch, col = colors.ink, al = q.a;
+      if (age < 280 && !still) {
+        settled = false;
+        ch = GLYPHS.charAt((Math.random() * GLYPHS.length) | 0); col = colors.accent; al = 1;
+      } else if (age < 900 && !still) {
+        col = colors.accent; al = q.a * (1 - (age - 280) / 620 * 0.2);
+        if (age > 560) col = colors.ink;
+      }
+      if (!still) {
+        if (q.glitch > now) { ch = GLYPHS.charAt((Math.random() * GLYPHS.length) | 0); col = colors.accent; al = 1; }
+        else {
+          var dx = q.c * cell - pointer.x, dy = q.r * cell - pointer.y;
+          if (dx * dx + dy * dy < pr * pr && Math.random() < 0.35) { ch = GLYPHS.charAt((Math.random() * GLYPHS.length) | 0); col = colors.accent; al = 1; }
+        }
+      }
+      ctx.globalAlpha = al; ctx.fillStyle = col;
+      ctx.fillText(ch, q.c * cell + cell / 2, q.r * cell + cell / 2);
+    }
+    ctx.globalAlpha = 1;
+    if (!still && settled) {
+      if (!composedAt) composedAt = now;
+      for (var g = 0; g < 4; g++) cells[(Math.random() * cells.length) | 0].glitch = now + 140 + Math.random() * 160;
+    }
+    /* caret at the leading edge while typing */
+    if (!still && !settled) {
+      var lead = null, best = -1;
+      for (var j = 0; j < cells.length; j++) { var s2 = cells[j].start; if (s2 <= el && s2 > best) { best = s2; lead = cells[j]; } }
+      if (lead) { ctx.fillStyle = colors.accent; ctx.fillRect(lead.c * cell, lead.r * cell - cell * 0.6, cell * 0.9, cell * 1.3); }
+    }
+  }
+  var visible = true;
+  function loop(now) { frame(now, false); raf = visible ? requestAnimationFrame(loop) : 0; }
+  function play() {
+    cancelAnimationFrame(raf); raf = 0;
+    composedAt = 0; t0 = performance.now();
+    for (var i = 0; i < cells.length; i++) { cells[i].glitch = 0; cells[i].start = cells[i].r * 38 + (cells[i].c / N) * 30 + Math.random() * 60; }
+    if (reduce) { frame(0, true); return; }
+    raf = requestAnimationFrame(loop);
+  }
+  redraw = function () { if (reduce) frame(0, true); };
+
+  function start() {
+    buildMask(); layout();
+    document.documentElement.classList.add("ready");
+    play();
+  }
+  var go = function () { if (img.complete && img.naturalWidth) start(); else img.addEventListener("load", start); };
+  if (document.fonts && document.fonts.load) { document.fonts.load('500 12px "Geist Mono"').then(go, go); } else { go(); }
+
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function(es){
+      visible = es[0].isIntersecting;
+      if (visible && !raf && !reduce && cells.length) raf = requestAnimationFrame(loop);
+    }).observe(stage);
+  }
+  window.addEventListener("resize", function () { if (cells.length) { layout(); if (reduce) frame(0, true); } });
+  stage.addEventListener("pointermove", function (e) { var r = cv.getBoundingClientRect(); pointer.x = e.clientX - r.left; pointer.y = e.clientY - r.top; });
+  stage.addEventListener("pointerleave", function () { pointer.x = pointer.y = -999; });
+  stage.addEventListener("click", function () { if (cells.length) play(); });
+  })();
 
   /* Project dots follow the swipeable row on phones */
   var list = document.getElementById("projList");
@@ -564,9 +640,9 @@
     for (var w = 0; w < rvEls.length; w++) { rio.observe(rvEls[w]); }
   }
 
-  /* Pause looping animation while the background / shell is off screen. */
+  /* Pause looping animation while the background is off screen. */
   if (!reduce && "IntersectionObserver" in window) {
-    var targets = document.querySelectorAll(".shell, .bg-field");
+    var targets = document.querySelectorAll(".bg-field");
     var io = new IntersectionObserver(function(entries){
       entries.forEach(function(e){ e.target.classList.toggle("paused", !e.isIntersecting); });
     }, { threshold: 0 });
